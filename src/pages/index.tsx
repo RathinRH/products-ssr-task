@@ -1,3 +1,5 @@
+import fallbackProducts from "@/data/products";
+
 type Product = {
   id: number;
   title: string;
@@ -60,18 +62,11 @@ export default function Home({ products }: HomeProps) {
 export async function getServerSideProps() {
   try {
     const res = await fetch("https://fakestoreapi.com/products", {
-      headers: {
-        Accept: "application/json",
-      },
+      headers: { Accept: "application/json" },
     });
 
     if (!res.ok) {
-      console.error("Fetch failed with status:", res.status);
-      return {
-        props: {
-          products: [],
-        },
-      };
+      throw new Error("API failed");
     }
 
     const products = await res.json();
@@ -82,13 +77,13 @@ export async function getServerSideProps() {
       },
     };
   } catch (error) {
-    console.error("SSR fetch error:", error);
-
+    // Fallback to local full product list
     return {
       props: {
-        products: [],
+        products: fallbackProducts,
       },
     };
   }
 }
+
 
