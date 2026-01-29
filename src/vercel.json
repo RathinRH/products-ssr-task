@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "pages/**/*.tsx": {
+      "runtime": "nodejs18.x"
+    }
+  }
+}

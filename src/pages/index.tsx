@@ -58,12 +58,37 @@ export default function Home({ products }: HomeProps) {
 }
 
 export async function getServerSideProps() {
-  const res = await fetch("https://fakestoreapi.com/products");
-  const products = await res.json();
+  try {
+    const res = await fetch("https://fakestoreapi.com/products", {
+      headers: {
+        Accept: "application/json",
+      },
+    });
 
-  return {
-    props: {
-      products,
-    },
-  };
+    if (!res.ok) {
+      console.error("Fetch failed with status:", res.status);
+      return {
+        props: {
+          products: [],
+        },
+      };
+    }
+
+    const products = await res.json();
+
+    return {
+      props: {
+        products,
+      },
+    };
+  } catch (error) {
+    console.error("SSR fetch error:", error);
+
+    return {
+      props: {
+        products: [],
+      },
+    };
+  }
 }
+
